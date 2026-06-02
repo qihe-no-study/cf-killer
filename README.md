@@ -12,23 +12,27 @@
 | Python | 3.9+（推荐 3.11） |
 | 浏览器 | CloakBrowser 专用 Chromium（自动下载，~200MB） |
 
-## 2. 依赖安装
+## 2. 安装
 
 ```bash
-# 1. 安装 cloakbrowser（含 Playwright）
-pip install cloakbrowser
+pip install cf-killer
+```
 
-# 2. 下载特制 Chromium 二进制（首次运行前执行一次）
+首次使用需下载特制 Chromium 二进制（约 200MB，仅一次）：
+
+```bash
 python -c "import cloakbrowser; cloakbrowser.ensure_binary()"
 ```
 
-核心依赖链：
+核心依赖链（pip 自动安装）：
 
 ```
-cloakbrowser (C++ 源码级反检测 Chromium)
-  ├── playwright >= 1.40        # 浏览器自动化
-  ├── httpx >= 0.24             # HTTP 客户端
-  └── greenlet >= 3.1.1         # 协程支持
+cf-killer
+  ├── cloakbrowser >= 0.3.0    # C++ 源码级反检测 Chromium
+  │     ├── playwright >= 1.40  # 浏览器自动化
+  │     ├── httpx >= 0.24       # HTTP 客户端
+  │     └── greenlet >= 3.1     # 协程支持
+  └── playwright >= 1.40
 ```
 
 ---
@@ -83,7 +87,6 @@ cloakbrowser (C++ 源码级反检测 Chromium)
 ```python
 # -*- coding: utf-8 -*-
 """CF 自动解盾 + 页面抓取 — 测试脚本"""
-import os
 import sys
 
 if sys.platform == "win32":
@@ -91,7 +94,6 @@ if sys.platform == "win32":
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
     sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding="utf-8", errors="replace")
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cf_killer import fetch_all
 
 HEADLESS               = True
@@ -159,7 +161,11 @@ if __name__ == "__main__":
     print(f"结果: {ok}/{len(results)} 成功")
 ```
 
-运行：`python test.py`
+保存为 `test_batch.py`，运行：
+
+```bash
+python test_batch.py
+```
 
 预期输出：
 
@@ -175,7 +181,6 @@ if __name__ == "__main__":
 ==================================================
 结果: 31/31 成功
 ```
-
 ---
 
 ### 案例 B：PDF 文件下载
@@ -194,7 +199,6 @@ if sys.platform == "win32":
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
     sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding="utf-8", errors="replace")
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cf_killer import CFPageFetcher
 
 PDF_URL = "https://www.myavls.org/assets/pdf/SuperficialVenousDiseaseGuidelinesPMS313-02.03.16.pdf"
@@ -222,7 +226,11 @@ if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-运行：`python test_download.py`
+保存为 `test_download.py`，运行：
+
+```bash
+python test_download.py
+```
 
 预期输出：
 

@@ -24,6 +24,9 @@ Thumbs.db
 *.pdf
 image.png
 
+# Chrome profile
+.chrome-profile/
+
 # Temp
 *.tmp
 *.log
