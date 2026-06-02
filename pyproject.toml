@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cf-killer"
+version = "0.1.0"
+description = "Cloudflare 5s 盾自动求解 + 页面批量抓取工具（基于 CloakBrowser）"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+    {name = "cf-killer contributors"},
+]
+keywords = [
+    "cloudflare",
+    "anti-bot",
+    "web-scraping",
+    "cloakbrowser",
+    "turnstile-solver",
+    "playwright",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "cloakbrowser>=0.3.0",
+    "playwright>=1.40",
+]
+
+[project.urls]
+Homepage = "https://github.com/CloakHQ/CloakBrowser"
+Repository = "https://github.com/CloakHQ/CloakBrowser"
+
+[tool.setuptools.packages.find]
+include = ["cf_killer*"]
+
+[tool.setuptools]
+zip-safe = false
